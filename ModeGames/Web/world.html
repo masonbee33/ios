@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>Droplings</title>
+  <meta name="description" content="Droplings: a tiny Mode Drops world that keeps going. Poke, fling, build, fish and find the secrets.">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="world.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body class="w">
+  <div class="w-app">
+    <header class="w-top">
+      <a class="w-back" href="index.html" aria-label="Back to all games">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      </a>
+      <div class="w-title">
+        <span class="display">Droplings</span>
+        <span class="w-level">
+          <span class="label" id="wLevel">Level 1</span>
+          <span class="w-xp" aria-hidden="true"><i id="wXp"></i></span>
+        </span>
+      </div>
+      <div class="w-cur">
+        <span class="w-chip w-chip--lvl" title="World level"><b id="wLvlChip">L1</b></span>
+        <span class="w-chip" title="Sparks"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="spark" d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg><b id="wSparks">0</b><span class="sr-only"> Sparks</span></span>
+        <span class="w-chip w-chip--crys" title="Volt crystals"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="3" transform="rotate(45 12 12)"/></svg><b id="wCrys">0</b><span class="sr-only"> crystals</span></span>
+      </div>
+      <nav class="w-btns" aria-label="Menus">
+        <button class="w-btn" data-panel="daily"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="9" width="16" height="11" rx="2"/><path d="M3 9h18M12 9v11M12 9c-2-4-6-4-6-1s6 1 6 1 6 2 6-1-4-3-6 1"/></svg><span>Daily</span><i class="w-dot" id="wDailyDot" hidden></i></button>
+        <button class="w-btn" data-panel="shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8L5 8Z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><span>Shop</span></button>
+        <button class="w-btn" data-panel="journal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h11a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6z"/><path d="M6 3v18M9 8h6M9 12h6"/></svg><span>Journal</span><i class="w-dot" id="wJournalDot" hidden></i></button>
+        <button class="w-btn w-btn--icon" data-panel="settings" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg></button>
+      </nav>
+    </header>
+
+    <div class="w-stage" id="wStage">
+      <canvas id="wCanvas" aria-label="The island. Droplings live here."></canvas>
+      <p class="w-hint" id="wHint" aria-live="polite"></p>
+    </div>
+
+    <nav class="w-tools" id="wTools" aria-label="Powers"></nav>
+  </div>
+
+  <!-- Menus: Daily, Shop, Journal, Settings -->
+  <dialog class="w-panel" id="wPanel" aria-labelledby="wPanelTitle">
+    <div class="w-panel__head">
+      <h2 class="display" id="wPanelTitle">Shop</h2>
+      <button class="w-close" id="wPanelClose" aria-label="Close">✕</button>
+    </div>
+    <div class="w-tabs" id="wTabs" role="tablist"></div>
+    <div class="w-panel__body" id="wPanelBody"></div>
+  </dialog>
+
+  <!-- Dropling card (opens on a long press) -->
+  <div class="w-card" id="wCard" hidden></div>
+
+  <div class="w-toasts" id="wToasts" aria-live="polite"></div>
+
+  <script src="world-data.js"></script>
+  <script src="world.js"></script>
+</body>
+</html>
